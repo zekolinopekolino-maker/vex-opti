@@ -1,39 +1,38 @@
 name: extract
 on:
   workflow_dispatch:
-  push:
-    paths: ['VEX-OPTI-UI.zip']
 permissions:
   contents: write
 jobs:
-  extract:
+  fix:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack
+      - name: Normalize paths
         run: |
-          exec > unpack.log 2>&1
           set -x
+          rm -rf _x
+          find . -not -path './.git/*' -name '*\*' -print > /tmp/list.txt
+          cat /tmp/list.txt
+          while IFS= read -r f; do
+            [ -e "$f" ] || continue
+            new=$(printf '%s' "$f" | sed 's|^\./||' | tr '\\' '/')
+            mkdir -p "$(dirname "$new")"
+            mv -f "$f" "$new" || true
+          done < /tmp/list.txt
+          rm -f VEX-OPTI-UI.zip
+          find . -type d -empty -not -path './.git/*' -delete || true
+          echo '--- remaining backslash names ---'
+          find . -not -path './.git/*' -name '*\*'
+          echo '--- top level ---'
           ls -la
-          file VEX-OPTI-UI.zip
-          unzip -v | head -1
-          unzip -l VEX-OPTI-UI.zip
-          mkdir -p _x
-          unzip -o VEX-OPTI-UI.zip -d _x || { echo "UNZIP FAILED"; 7z x -y -o_x VEX-OPTI-UI.zip; }
-          echo "---- _x contents ----"
-          ls -la _x
-          shopt -s dotglob nullglob
-          if [ "$(ls -A _x | wc -l)" -eq 1 ] && [ -d "_x/$(ls -A _x)" ]; then
-            cp -a "_x/$(ls -A _x)/." .
-          else
-            cp -a _x/. .
-          fi
-          set +x
+          echo '--- source tree ---'
+          find src -type f | sort
       - name: Commit
         if: always()
         run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
           git add -A
-          git commit -m "Extract source" || true
+          git commit -m "Normalize paths" || true
           git push origin HEAD:main
