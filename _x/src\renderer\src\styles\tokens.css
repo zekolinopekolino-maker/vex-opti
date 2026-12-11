@@ -1,0 +1,85 @@
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-base: #07070b;
+  --bg-panel: #0c0c12;
+  --bg-elevated: #111118;
+  --bg-hover: #17171f;
+  --bg-active: #1c1c26;
+  --bg-inset: #08080d;
+  --bg-input: #0a0a10;
+
+  /* Borders */
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --border-faint: rgba(255, 255, 255, 0.04);
+  --border-accent: rgba(139, 92, 246, 0.4);
+  --border-danger: rgba(248, 113, 113, 0.32);
+  --border-success: rgba(52, 211, 153, 0.32);
+  --border-warn: rgba(251, 191, 36, 0.32);
+  --border-info: rgba(56, 189, 248, 0.32);
+
+  /* Type */
+  --text: #f2f2f7;
+  --text-dim: #9c9cae;
+  --text-faint: #6b6b7b;
+  --text-inverse: #08080d;
+  --text-on-accent: #ffffff;
+
+  /* Accent */
+  --accent: #8b5cf6;
+  --accent-deep: #7c3aed;
+  --accent-bright: #a78bfa;
+  --accent-soft: rgba(139, 92, 246, 0.14);
+  --accent-faint: rgba(139, 92, 246, 0.07);
+  --accent-glow: rgba(139, 92, 246, 0.34);
+  --danger-glow: rgba(248, 113, 113, 0.16);
+
+  /* Semantic */
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.12);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.12);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --info: #38bdf8;
+  --info-soft: rgba(56, 189, 248, 0.12);
+
+  /* Fixed brand dots */
+  --dot-white: #ffffff;
+  --dot-gray: #6b6b7b;
+  --dot-purple: #8b5cf6;
+
+  /* Charts */
+  --chart-cpu: #a78bfa;
+  --chart-ram: #38bdf8;
+  --chart-grid: rgba(255, 255, 255, 0.055);
+  --chart-fill-top: rgba(139, 92, 246, 0.22);
+  --chart-fill-bottom: rgba(139, 92, 246, 0);
+
+  /* Overlays & shadows */
+  --overlay: rgba(4, 4, 8, 0.74);
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --shadow-soft: 0 2px 8px var(--shadow-color);
+  --scrollbar-thumb: #2a2a36;
+  --scrollbar-thumb-hover: #3a3a49;
+  --selection: rgba(139, 92, 246, 0.32);
+
+  /* Radii */
+  --r-shell: 20px;
+  --r-card: 16px;
+  --r-btn: 12px;
+  --r-chip: 8px;
+  --r-pill: 999px;
+
+  /* Layout */
+  --sidebar-width: 268px;
+  --titlebar-height: 48px;
+  --page-pad: 26px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 120ms;
+  --normal: 180ms;
+}

@@ -1,0 +1,10 @@
+node_modules/
+out/
+dist/
+release/
+*.log
+.DS_Store
+.vscode/
+*.db
+*.db-shm
+*.db-wal
